@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kikikurabe"
+version = "0.2.0"
+description = "録画・録音し終えた会議から、実名つきの発言録と議事録を作る Claude のスキル（meeting コマンド）"
+readme = "README.md"
+requires-python = ">=3.12"
+# 修正と議事録はスキルを動かす Claude が書くので、Claude のライブラリは要らない
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+# 文字起こしと話者分け（`meeting bench`）
+asr = [
+    "numpy>=1.26",
+    "faster-whisper>=1.2",
+    # Qwen3-ASR が無音で文字をでっち上げる不具合が直った版
+    "sherpa-onnx>=1.13.8",
+    "huggingface-hub>=0.23",
+]
+# PyTorch で動かす文字起こしの候補（Ruby-ASR）。数 GB あるので、比べるときだけ入れる
+torch-asr = [
+    "torch>=2.1",
+    "qwen-asr==0.0.6",
+]
+# 録画の資料を Windows 標準の OCR で読む（Windows のときだけ入る）
+ocr = [
+    "winrt-Windows.Media.Ocr>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Globalization>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Graphics.Imaging>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Storage.Streams>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Foundation>=3.2; sys_platform == 'win32'",
+    "winrt-Windows.Foundation.Collections>=3.2; sys_platform == 'win32'",
+]
+
+[project.scripts]
+meeting = "meeting.cli:main"
+
+[tool.setuptools]
+# スキルのフォルダの直下にあるのは meeting パッケージだけ（dictionary・docs・tests は入れない）
+packages = ["meeting"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W605"]
+# 日本語の文言は折り返すと読みにくいので、行の長さは ruff format に任せる
+ignore = ["E501"]

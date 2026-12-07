@@ -1,0 +1,18 @@
+__pycache__/
+*.egg-info/
+.venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+# 会議のデータや秘密情報を誤ってコミットしないように
+.env
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.mp3
+*.wav
+*.ogg
+# 決めたことの記録（ADR）は手元だけに置く
+docs/adr/

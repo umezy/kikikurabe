@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="610" viewBox="0 0 980 610" font-family="'Noto Sans JP','Yu Gothic UI','Hiragino Sans',Meiryo,sans-serif" font-size="13" fill="#1f2328">
+  <title>ききくらべの構成図</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+    <marker id="arrow-claude" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2552d"/>
+    </marker>
+  </defs>
+
+  <!-- 明るい表示でも暗い表示でも読めるように、背景を敷く -->
+  <rect x="0.5" y="0.5" width="979" height="609" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+
+  <!-- 入力 -->
+  <text x="110" y="100" text-anchor="middle" font-weight="bold">入力</text>
+  <g>
+    <rect x="20" y="115" width="180" height="58" rx="8" fill="#ffffff" stroke="#8c959f"/>
+    <text x="110" y="140" text-anchor="middle" font-weight="bold">録画・録音</text>
+    <text x="110" y="160" text-anchor="middle" font-size="12" fill="#57606a">Meet の録画・画面録画など</text>
+    <rect x="20" y="185" width="180" height="58" rx="8" fill="#ffffff" stroke="#8c959f"/>
+    <text x="110" y="210" text-anchor="middle" font-weight="bold">Gemini メモ（任意）</text>
+    <text x="110" y="230" text-anchor="middle" font-size="12" fill="#57606a">実名つきの文字起こし</text>
+    <rect x="20" y="255" width="180" height="58" rx="8" fill="#ffffff" stroke="#8c959f"/>
+    <text x="110" y="280" text-anchor="middle" font-weight="bold">チャット（任意）</text>
+    <text x="110" y="300" text-anchor="middle" font-size="12" fill="#57606a">Meet の .sbv</text>
+  </g>
+
+  <!-- 外: モデルの取得元 -->
+  <rect x="20" y="440" width="180" height="80" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-dasharray="5 4"/>
+  <text x="110" y="465" text-anchor="middle" font-weight="bold">GitHub・Hugging Face</text>
+  <text x="110" y="486" text-anchor="middle" font-size="12" fill="#57606a">初回だけモデルを取得</text>
+  <text x="110" y="505" text-anchor="middle" font-size="12" fill="#57606a">版とハッシュを固定</text>
+
+  <!-- PC の中 -->
+  <rect x="230" y="40" width="540" height="550" rx="14" fill="#f5f9ff" stroke="#3b6fd8" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="250" y="68" font-weight="bold" fill="#2452b5">PC の中</text>
+  <text x="310" y="68" font-size="12" fill="#2452b5">音声と画像はここから出ない</text>
+
+  <!-- meeting process -->
+  <rect x="260" y="105" width="260" height="225" rx="10" fill="#e8f0ff" stroke="#3b6fd8"/>
+  <text x="390" y="132" text-anchor="middle" font-weight="bold" font-family="Consolas,Menlo,monospace" font-size="14">meeting process</text>
+  <text x="390" y="150" text-anchor="middle" font-size="12" fill="#57606a">CPU だけで動く</text>
+  <g font-size="13">
+    <rect x="276" y="164" width="228" height="32" rx="6" fill="#ffffff" stroke="#9db7ec"/>
+    <text x="390" y="185" text-anchor="middle">文字起こし（3 つのモデル）</text>
+    <rect x="276" y="203" width="228" height="32" rx="6" fill="#ffffff" stroke="#9db7ec"/>
+    <text x="390" y="224" text-anchor="middle">声で話者を分ける</text>
+    <rect x="276" y="242" width="228" height="32" rx="6" fill="#ffffff" stroke="#9db7ec"/>
+    <text x="390" y="263" text-anchor="middle">画面の名前と資料を OCR</text>
+    <rect x="276" y="281" width="228" height="32" rx="6" fill="#ffffff" stroke="#9db7ec"/>
+    <text x="390" y="302" text-anchor="middle">名前付け（Gemini→画面→声）</text>
+  </g>
+
+  <!-- ホームの .kikikurabe -->
+  <rect x="260" y="420" width="260" height="110" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="390" y="447" text-anchor="middle" font-weight="bold" font-family="Consolas,Menlo,monospace">%USERPROFILE%\.kikikurabe</text>
+  <text x="390" y="472" text-anchor="middle">モデル（約 13 GB）</text>
+  <text x="390" y="493" text-anchor="middle">覚えた声の特徴</text>
+  <text x="390" y="514" text-anchor="middle">設定と辞書（words.md）</text>
+
+  <!-- 会議フォルダ -->
+  <rect x="560" y="105" width="190" height="225" rx="10" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="655" y="132" text-anchor="middle" font-weight="bold">会議フォルダ</text>
+  <text x="655" y="150" text-anchor="middle" font-size="12" fill="#57606a">ドキュメント\kikikurabe\…</text>
+  <g font-family="Consolas,Menlo,monospace" font-size="12.5">
+    <text x="580" y="180">transcript.md</text>
+    <text x="580" y="203">materials.md</text>
+    <text x="580" y="226">work\ 依頼・答え</text>
+    <text x="580" y="249">corrections.md</text>
+    <text x="580" y="281" font-weight="bold">minutes.md</text>
+  </g>
+  <text x="580" y="300" font-size="12" fill="#57606a">（できあがりの議事録）</text>
+
+  <!-- Claude Code -->
+  <rect x="560" y="390" width="190" height="170" rx="10" fill="#fdf2ec" stroke="#c2552d"/>
+  <text x="655" y="417" text-anchor="middle" font-weight="bold">Claude Code</text>
+  <text x="655" y="436" text-anchor="middle" font-size="12" fill="#57606a">スキル kikikurabe</text>
+  <text x="576" y="463">SKILL.md の手順で</text>
+  <text x="576" y="484">meeting を動かし、</text>
+  <text x="576" y="505">依頼に答えを書く</text>
+  <text x="576" y="535" font-size="12" fill="#57606a">サブエージェントにも分ける</text>
+
+  <!-- 外: Claude -->
+  <rect x="815" y="420" width="150" height="110" rx="10" fill="#fdf2ec" stroke="#c2552d"/>
+  <text x="890" y="450" text-anchor="middle" font-weight="bold">Claude</text>
+  <text x="890" y="474" text-anchor="middle" font-size="12">文字を読んで</text>
+  <text x="890" y="493" text-anchor="middle" font-size="12">直す・議事録を書く</text>
+  <text x="890" y="512" text-anchor="middle" font-size="12" fill="#57606a">API キー不要</text>
+
+  <!-- 矢印 -->
+  <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M200,144 L258,170"/>
+    <path d="M200,214 L258,214"/>
+    <path d="M200,284 L258,258"/>
+    <path d="M520,217 L558,217"/>
+    <path d="M200,480 L258,480"/>
+    <path d="M390,418 L390,332" marker-start="url(#arrow)"/>
+    <path d="M630,332 L630,388"/>
+    <path d="M680,388 L680,332"/>
+    <path d="M560,545 L540,545 L540,318 L522,318"/>
+  </g>
+  <path d="M752,475 L813,475" stroke="#c2552d" stroke-width="1.5" fill="none" marker-end="url(#arrow-claude)" marker-start="url(#arrow-claude)"/>
+
+  <!-- 矢印のラベル -->
+  <g font-size="11.5" fill="#57606a">
+    <text x="402" y="380">モデル・声の特徴</text>
+    <text x="586" y="365">依頼</text>
+    <text x="688" y="365">答え</text>
+  </g>
+  <rect x="759" y="451" width="50" height="17" fill="#ffffff"/>
+  <text x="784" y="464" text-anchor="middle" font-size="11.5" fill="#c2552d" font-weight="bold">文字だけ</text>
+  <rect x="528" y="421" width="24" height="17" fill="#f5f9ff"/>
+  <text x="540" y="434" text-anchor="middle" font-size="11.5" fill="#57606a">実行</text>
+</svg>
